@@ -1,0 +1,18 @@
+# EKS Private Node Group — Terraform
+
+This repo creates an EKS cluster with a Managed Node Group in private subnets.
+
+## How to use
+
+1. Copy `terraform.tfvars.example` to `terraform.tfvars` and edit values.
+2. terraform init
+3. terraform plan
+4. terraform apply
+
+## Notes
+- The EKS control plane is configured with `endpoint_private_access = true` and `endpoint_public_access = false` so the cluster API is private.
+- A NAT Gateway is created in the public subnet to allow nodes in private subnets to reach the internet (for pulling images and updates).
+- For production, consider:
+  - Multi NAT gateways for high availability across AZs
+  - More granular IAM policies
+  - Tagging, logging, and monitoring (CloudWatch, Prometheus)
